@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness X Gym | Lahore</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --ice-blue: #f0f4f8;
+            --deep-steel: #1a2a6c;
+            --accent-blue: #007bff;
+            --dark-text: #2d3436;
+            --light-text: #636e72;
+            --pure-white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; scroll-behavior: smooth; }
+        body { background: var(--ice-blue); color: var(--dark-text); overflow-x: hidden; }
+
+        /* Navbar */
+        nav {
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            padding: 15px 8%; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px);
+            border-bottom: 1px solid #ddd;
+        }
+        .logo { font-family: 'Playfair Display', serif; font-size: 28px; color: var(--deep-steel); text-decoration: none; font-weight: 700; text-transform: uppercase; }
+        .logo span { color: var(--accent-blue); }
+        .nav-btn { background: var(--deep-steel); color: white; padding: 10px 25px; border-radius: 50px; text-decoration: none; font-weight: 600; transition: 0.3s; }
+        .nav-btn:hover { background: var(--accent-blue); transform: scale(1.05); }
+
+        /* Hero Section */
+        .hero {
+            height: 90vh; width: 100%; display: flex; align-items: center; padding: 0 8%;
+            background: linear-gradient(rgba(255,255,255,0.6), rgba(255,255,255,0.6)), 
+                        url('https://images.unsplash.com/photo-1540497077202-7c8a3999166f?q=80&w=2070');
+            background-size: cover; background-position: center;
+            margin-top: 60px;
+        }
+        .hero-content { max-width: 700px; }
+        .hero-tag { color: var(--accent-blue); font-weight: 700; letter-spacing: 3px; font-size: 14px; margin-bottom: 10px; display: block; }
+        .hero-content h1 { font-family: 'Playfair Display', serif; font-size: clamp(40px, 6vw, 80px); line-height: 1.1; color: var(--deep-steel); margin-bottom: 20px; }
+        .hero-desc { font-size: 18px; color: var(--light-text); margin-bottom: 30px; line-height: 1.6; }
+
+        /* Section Styling */
+        .section-padding { padding: 80px 8%; }
+        .section-title { text-align: center; font-family: 'Playfair Display', serif; font-size: 40px; margin-bottom: 50px; color: var(--deep-steel); }
+        .section-title span { color: var(--accent-blue); }
+
+        /* Interior/Gallery Section */
+        .interior-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; }
+        .img-box { height: 300px; border-radius: 15px; overflow: hidden; position: relative; cursor: pointer; }
+        .img-box img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .img-box:hover img { transform: scale(1.1); }
+
+        /* Services */
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+        .service-card { background: var(--pure-white); padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: 0.3s; text-align: center; }
+        .service-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .service-card i { font-size: 40px; color: var(--accent-blue); margin-bottom: 20px; }
+        .service-card h3 { margin-bottom: 15px; color: var(--deep-steel); }
+        .service-card p { font-size: 14px; color: var(--light-text); }
+
+        /* Info & Timings */
+        .info-wrapper { background: var(--pure-white); padding: 40px; border-radius: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; margin-bottom: 40px; }
+        .info-item h4 { color: var(--accent-blue); margin-bottom: 10px; font-size: 18px; }
+        .info-item p, .info-item li { font-size: 15px; color: var(--light-text); list-style: none; }
+
+        /* Map */
+        .map-box { width: 100%; height: 450px; border-radius: 20px; overflow: hidden; border: 5px solid white; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+
+        /* WhatsApp */
+        .wa-float {
+            position: fixed; bottom: 30px; right: 30px; background: #25d366; 
+            width: 60px; height: 60px; border-radius: 50%; display: flex; 
+            align-items: center; justify-content: center; color: white; 
+            font-size: 30px; z-index: 1001; text-decoration: none; 
+            animation: shake 2s infinite; box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        footer { text-align: center; padding: 40px; color: var(--light-text); font-size: 14px; }
+
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 45px; }
+            .section-padding { padding: 50px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">Fitness X<span> Gym</span></a>
+        <a href="https://wa.me/923390093909" class="nav-btn">Join Now</a>
+    </nav>
+
+    <a href="https://wa.me/923390093909" class="wa-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <section class="hero">
+        <div class="hero-content" data-aos="fade-up">
+            <span class="hero-tag">LAHORE'S MOST ELITE GYM</span>
+            <h1>Your Body, Your <br>Masterpiece.</h1>
+            <p class="hero-desc">Discover a new standard of fitness at Fitness X Gym. We combine luxury with performance to give you the best workout experience in Lahore City.</p>
+            <a href="#services" class="nav-btn" style="padding: 15px 40px;">Our Services</a>
+        </div>
+    </section>
+
+    <section class="section-padding" id="interior">
+        <h2 class="section-title" data-aos="fade-up">THE <span>FACILITY</span></h2>
+        <div class="interior-grid">
+            <div class="img-box" data-aos="zoom-in"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2070" alt="Gym Interior 1"></div>
+            <div class="img-box" data-aos="zoom-in" data-aos-delay="100"><img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?q=80&w=1975" alt="Gym Interior 2"></div>
+            <div class="img-box" data-aos="zoom-in" data-aos-delay="200"><img src="https://images.unsplash.com/photo-1593079831268-3381b0db4a77?q=80&w=2070" alt="Gym Interior 3"></div>
+            <div class="img-box" data-aos="zoom-in" data-aos-delay="300"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=2070" alt="Gym Interior 4"></div>
+        </div>
+    </section>
+
+    <section class="section-padding" style="background: white;" id="services">
+        <h2 class="section-title" data-aos="fade-up">OUR <span>SERVICES</span></h2>
+        <div class="services-grid">
+            <div class="service-card" data-aos="fade-up">
+                <i class="fas fa-bicycle"></i>
+                <h3>Cycling</h3>
+                <p>High-energy cardio sessions to burn calories and boost endurance.</p>
+            </div>
+            <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+                <i class="fas fa-apple-alt"></i>
+                <h3>Nutrition</h3>
+                <p>Expert consulting for a balanced diet and sustainable weight goals.</p>
+            </div>
+            <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+                <i class="fas fa-user-friends"></i>
+                <h3>Personal Training</h3>
+                <p>Certified trainers for one-on-one sessions tailored for you.</p>
+            </div>
+            <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+                <i class="fas fa-star"></i>
+                <h3>Private Lessons</h3>
+                <p>Exclusive coaching sessions for focused skill development.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <h2 class="section-title" data-aos="fade-up">VISIT <span>US</span></h2>
+        <div class="info-wrapper" data-aos="fade-up">
+            <div class="info-item">
+                <h4>Address</h4>
+                <p>B Block Phase 2,<br>New Lahore City Rd, Lahore</p>
+            </div>
+            <div class="info-item">
+                <h4>Hours</h4>
+                <ul>
+                    <li>Mon - Sat: 24 Hours Open</li>
+                    <li style="color:red">Sunday: Closed</li>
+                </ul>
+            </div>
+            <div class="info-item">
+                <h4>Contact</h4>
+                <p>0339 0093909</p>
+                <p>Rating: 4.9 ★★★★★</p>
+            </div>
+        </div>
+
+        <div class="map-box" data-aos="zoom-in">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3408.0267592817344!2d74.14811567540244!3d31.33065607430032!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3918f47fd93fb76f%3A0x27df59bfd1bd3dd1!2sFitness%20X%20Gym!5e0!3m2!1sen!2s!4v1708610000000!5m2!1sen!2s" 
+                width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
+            </iframe>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 FITNESS X GYM LAHORE. ALL RIGHTS RESERVED.</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+    </script>
+</body>
+</html>
